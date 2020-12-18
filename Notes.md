@@ -16,4 +16,10 @@
 
 - Motors seem to reset when no power supplied
 - Regular operating voltage supplied seems to be anywhere from 2-4.5v according to voltmeter
-- 
+
+## Music
+Best option looks like it's going to be playing through PCM. I've gotten a test working with a speaker I've cannibalized from a gimmicky push-button, which has the same two wires as the speaker on the fish. This speaker is much smaller, so I may need to amplify the signal somehow in order to make it as loud as the music on the original fish. 
+
+I got a sample working by using [the PCM library](https://github.com/damellis/PCM/) and with a copy of EncodeAudio which I grabbed from [here](http://highlowtech.org/?p=1963).
+
+Unfortunately it seems no matter how much I crush the audio down, there's a hard limit of four seconds on the Nano due to onboard storage space. Looking at the data from EncodeAudio, it can _definitely_ be compressed to allow more time from a file, but I don't have the time to tackle that right now. I'll have to poke at that as a side project after the holidays when I have more time. For now I've ordered a SD card breakout that will let me store more than four seconds.
