@@ -28,7 +28,11 @@ Update: SD Card reader came in, and can successfully be used to play audio. Ther
 
 The small speaker I have is a little quiet, and I am relieved to see that after testing with the speaker that came with the fish that it is a suitable volume.
 
-## Power Supply
+## Power
 The Arduino Nano that I'm using to drive the fish has a 2v stepdown when being powered from `vin`. This makes safely powering the Arduino from a known good 5v power supply unfortunately impossible. For testing and debugging, power must be supplied from the 5v USB.
 
 Because the fish expects four batteries, we can get around the 2v stepdown by using the full 6v to `vin`. Testing reveals that doing this gives the same results as if powered through USB. This hasn't been tested with the motors yet, but playing audio read from the SD Card works just fine.
+
+It also turns out that the Nano is not a good board for battery powered projects, apparently. Power consumption can be greatly reduced by snipping off the power LED and removing a voltage regulator from the board -- I think I should probably keep the voltage regulator considering that I'm using a 6v battery power supply, a 3v SD reader, and two 2-5v motors. You can also reduce the amount of power used by using a low power library.
+- [Useful forum thread detailing power usage and how to reduce it](https://forum.arduino.cc/index.php?topic=418299.0)
+- [Low power library](https://github.com/rocketscream/Low-Power/)
