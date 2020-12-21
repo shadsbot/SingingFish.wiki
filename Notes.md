@@ -23,3 +23,8 @@ Best option looks like it's going to be playing through PCM. I've gotten a test 
 I got a sample working by using [the PCM library](https://github.com/damellis/PCM/) and with a copy of EncodeAudio which I grabbed from [here](http://highlowtech.org/?p=1963).
 
 Unfortunately it seems no matter how much I crush the audio down, there's a hard limit of four seconds on the Nano due to onboard storage space. Looking at the data from EncodeAudio, it can _definitely_ be compressed to allow more time from a file, but I don't have the time to tackle that right now. I'll have to poke at that as a side project after the holidays when I have more time. For now I've ordered a SD card breakout that will let me store more than four seconds.
+
+## Power Supply
+The Arduino Nano that I'm using to drive the fish has a 2v stepdown when being powered from `vin`. This makes safely powering the Arduino from a known good 5v power supply unfortunately impossible. For testing and debugging, power must be supplied from the 5v USB.
+
+Because the fish expects four batteries, we can get around the 2v stepdown by using the full 6v to `vin`. Testing reveals that doing this gives the same results as if powered through USB. This hasn't been tested with the motors yet, but playing audio read from the SD Card works just fine.
