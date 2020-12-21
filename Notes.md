@@ -24,6 +24,10 @@ I got a sample working by using [the PCM library](https://github.com/damellis/PC
 
 Unfortunately it seems no matter how much I crush the audio down, there's a hard limit of four seconds on the Nano due to onboard storage space. Looking at the data from EncodeAudio, it can _definitely_ be compressed to allow more time from a file, but I don't have the time to tackle that right now. I'll have to poke at that as a side project after the holidays when I have more time. For now I've ordered a SD card breakout that will let me store more than four seconds.
 
+Update: SD Card reader came in, and can successfully be used to play audio. There was some difficulty using `pin 6` to play audio to the tiny little speaker I have for testing. Charts list it as a `PWM` pin, but switching to `pin 9` has proven to play audio just fine. 
+
+The small speaker I have is a little quiet, and I am relieved to see that after testing with the speaker that came with the fish that it is a suitable volume.
+
 ## Power Supply
 The Arduino Nano that I'm using to drive the fish has a 2v stepdown when being powered from `vin`. This makes safely powering the Arduino from a known good 5v power supply unfortunately impossible. For testing and debugging, power must be supplied from the 5v USB.
 
