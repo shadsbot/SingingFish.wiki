@@ -28,7 +28,7 @@ Update: SD Card reader came in, and can successfully be used to play audio. Ther
 
 The small speaker I have is a little quiet, and I am relieved to see that after testing with the speaker that came with the fish that it is a suitable volume.
 
-After welding on the SD Card reader and decluttering the rats-nest that is my two breadboards for this project, I have discovered that having the motor that lifts the fish's head on while playing audio is a no-go. It makes this weird buzzing noise if left on, and pausing it and attempting resume after the fish's head is propped up seems to indicate that it just can't do both? I'll test more tomorrow but it's starting to look like this might be falling short of the finish line.
+After welding on the SD Card reader and decluttering the rats-nest that is my two breadboards for this project, I have discovered that having the motor that lifts the fish's head on while playing audio is a no-go. It makes this weird buzzing noise if left on, and pausing it and attempting resume after the fish's head is propped up seems to indicate that it just can't do both? I'll test more tomorrow but it's starting to look like this might be falling short of the finish line. **Update:** The arduino has issues with powering the speaker, head motor, and mouth motor at the same time. Not using these three at the same time works just fine...
 
 ## Power
 The Arduino Nano that I'm using to drive the fish has a 2v stepdown when being powered from `vin`. This makes safely powering the Arduino from a known good 5v power supply unfortunately impossible. For testing and debugging, power must be supplied from the 5v USB.
